@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+</head>
+<body>
+    <main class="bg-black w-full h-screen text-white p-4 flex flex-col gap-4" >
+        <div class="flex gap-2.5">
+            <input class="bg-white text-black flex-1 p-2 rounded min-w-8" id="inputPrincipal" type="text">
+            <button class="bg-blue-700 px-4 py-2 rounded-xl text-sm flex-1" onclick="handleCotiExacta()">
+                Entero
+            </button>
+            <button class="bg-blue-700 px-4 py-2 rounded-xl text-sm flex-1" onclick="handleCotiDecimal()">
+                Decimal 
+            </button>
+            <button class="bg-blue-700 px-4 py-2 rounded-xl text-sm flex-1" onclick="handleReset()">
+                Reset
+            </button>
+        </div>
+        <div class="grid grid-cols-3 gap-2 "> 
+            <article class="bg-white/30 w-full py-1.5 px-3 rounded-xl flex gap-2 text-sm">
+                <label for="">10%:</label>
+                <label id="10" for=""></label>
+            </article>
+            <article class="bg-white/30 w-full py-1.5 px-3 rounded-xl flex gap-2 text-sm">
+                <label for="">20%:</label>
+                <label id="20" for=""></label>
+            </article>
+            <article class="bg-white/30 w-full py-1.5 px-3 rounded-xl flex gap-2 text-sm">
+                <label for="">30%:</label>
+                <label id="30" for=""></label>
+            </article>
+            <article class="bg-white/30 w-full py-1.5 px-3 rounded-xl flex gap-2 text-sm">
+                <label for="">40%:</label>
+                <label id="40" for=""></label>
+            </article>
+            <article class="bg-white/30 w-full py-1.5 px-3 rounded-xl flex gap-2 text-sm">
+                <label for="">50%:</label>
+                <label id="50" for=""></label>
+            </article>
+            <article class="bg-white/30 w-full py-1.5 px-3 rounded-xl flex gap-2 text-sm">
+                <label for="">60%:</label>
+                <label id="60" for=""></label>
+            </article>
+            <article class="bg-white/30 w-full py-1.5 px-3 rounded-xl flex gap-2 text-sm">
+                <label for="">70%:</label>
+                <label id="70" for=""></label>
+            </article>
+            <article class="bg-white/30 w-full py-1.5 px-3 rounded-xl flex gap-2 text-sm">
+                <label for="">80%:</label>
+                <label id="80" for=""></label>
+            </article>
+            <article class="bg-white/30 w-full py-1.5 px-3 rounded-xl flex gap-2 text-sm">
+                <label for="">90%:</label>
+                <label id="90" for=""></label>
+            </article>
+            <article class="bg-white/30 w-full py-1.5 px-3 rounded-xl flex gap-2 text-sm">
+                <label for="">5%:</label>
+                <label id="5" for=""></label>
+            </article>
+            <article class="bg-white/30 w-full py-1.5 px-3 rounded-xl flex gap-2 text-sm">
+                <label for="">1%:</label>
+                <label id="1" for=""></label>
+            </article>
+            <article class="bg-white/30 w-full py-1.5 px-3 rounded-xl flex gap-2 text-sm">
+                <label for="">7%:</label>
+                <label id="7" for=""></label>
+            </article>
+           
+
+
+        </div>
+    </main >
+    <script>
+        
+        const handleCotiExacta =()=>{
+            const arrayId = [10,20,30,40,50,60,70,80,90,5,1,7];
+            const input = parseFloat(document.getElementById("inputPrincipal").value)
+
+
+            arrayId.forEach(element => {
+                const llamarId = document.getElementById(`${element}`)
+                const resultado = input / (1- element / 100)
+                llamarId.textContent =  Math.round(resultado);
+            });
+        }
+        const handleCotiDecimal =()=>{
+            const arrayId = [10,20,30,40,50,60,70,80,90,5,1,7];
+            const input = parseFloat(document.getElementById("inputPrincipal").value)
+
+
+            arrayId.forEach(element => {
+                const llamarId = document.getElementById(`${element}`)
+                const resultado = input / (1- element / 100)
+                llamarId.textContent =  resultado.toFixed(1);
+            });
+        }
+        const handleReset =()=>{
+            const arrayId = [10,20,30,40,50,60,70,80,90,5,1,7];
+            const input = parseFloat(document.getElementById("inputPrincipal"))
+            arrayId.forEach(element => {
+                const llamarId = document.getElementById(`${element}`)
+                llamarId.textContent = "";
+
+            });
+            input.textContent = ""
+        }
+    </script>
+    <style>
+       /* *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        */
+    </style>
+</body>
+</html>
